@@ -1,0 +1,160 @@
+﻿<Window x:Class="prac2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Height="650" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Title="Анализатор сетевых подключений">
+
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="260"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Список сетевых интерфейсов:" FontSize="20" FontWeight="Bold"/>
+
+        <ListBox x:Name="InterfacesListBox" Grid.Row="1" DisplayMemberPath="Name" SelectionChanged="InterfacesListBox_SelectionChanged"/>
+
+        <GroupBox Grid.Row="2" Header="Информация об интерфейсе:">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="IP ADDRESS:" Margin="1" Padding="1, 2, 2, 1"/>
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="MAC ADDRESS:" Margin="1" Padding="1, 2, 2, 1"/>
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="MASK:" Margin="1" Padding="1, 2, 2, 1"/>
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="CONNECTION STATE:" Margin="1" Padding="1, 2, 2, 1"/>
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="CONNECTION SPEED:" Margin="1" Padding="1, 2, 2, 1"/>
+                <TextBlock Grid.Row="5" Grid.Column="0" Text="INTERFACE TYPE:" Margin="1" Padding="1, 2, 2, 1"/>
+
+                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="IpAddressText"  Margin="1" Padding="1, 2, 2, 1"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="MacAddressText" Margin="1" Padding="1, 2, 2, 1"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="MaskText" Margin="1" Padding="1, 2, 2, 1"/>
+                <TextBlock Grid.Row="3" Grid.Column="1" x:Name="ConnectionStateText" Margin="1" Padding="1, 2, 2, 1"/>
+                <TextBlock Grid.Row="4" Grid.Column="1" x:Name="ConnectionSpeedText" Margin="1" Padding="1, 2, 2, 1"/>
+                <TextBlock Grid.Row="5" Grid.Column="1" x:Name="InterfaceTypeText" Margin="1" Padding="1, 2, 2, 1"/>
+            </Grid>
+        </GroupBox>
+
+        <TabControl Grid.Row="3">
+            <TabItem Header="URL Analyzer">
+                <Grid Grid.Row="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0">
+                        <Button x:Name="AnalyzeButton" Content="Анализировать" Width="100" DockPanel.Dock="Left" Click="AnalyzeButton_Click"/>
+
+                        <TextBox x:Name="URLInput" Text="http://localhost:3000" Margin="5,0,0,0"/>
+                    </DockPanel>
+
+                    <GroupBox Grid.Row="1" Header="Компоненты URL">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="SCHEMA:" Margin="1" Padding="1, 2, 2, 1"/>
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="HOST:" Margin="1" Padding="1, 2, 2, 1"/>
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="PORT:" Margin="1" Padding="1, 2, 2, 1"/>
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="PATH:" Margin="1" Padding="1, 2, 2, 1"/>
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="PARAMS:" Margin="1" Padding="1, 2, 2, 1"/>
+                            <TextBlock Grid.Row="5" Grid.Column="0" Text="FRAGMENT:" Margin="1" Padding="1, 2, 2, 1"/>
+
+                            <TextBlock Grid.Row="0" Grid.Column="1" x:Name="SchemeText"  Margin="1" Padding="1, 2, 2, 1"/>
+                            <TextBlock Grid.Row="1" Grid.Column="1" x:Name="HostText" Margin="1" Padding="1, 2, 2, 1"/>
+                            <TextBlock Grid.Row="2" Grid.Column="1" x:Name="PortText" Margin="1" Padding="1, 2, 2, 1"/>
+                            <TextBlock Grid.Row="3" Grid.Column="1" x:Name="PathText" Margin="1" Padding="1, 2, 2, 1"/>
+                            <TextBlock Grid.Row="4" Grid.Column="1" x:Name="ParamsText" Margin="1" Padding="1, 2, 2, 1"/>
+                            <TextBlock Grid.Row="5" Grid.Column="1" x:Name="FragmentText" Margin="1" Padding="1, 2, 2, 1"/>
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+            <TabItem Header="History">
+                <ListBox x:Name="URLAnalyzeHistory" DisplayMemberPath="FullURL"/>
+            </TabItem>
+            <TabItem Header="Host Availability">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="40"/>
+                    </Grid.RowDefinitions>
+
+                    <Button Grid.Row="0" Grid.Column="0" Margin="2" Width="80" Height="20" Click="HostAvailability_Click">Проверить</Button>
+                    <TextBox Grid.Row="0" Grid.Column="1" Width="100" x:Name="Host" Padding="3, 2, 1, 0" Margin="5, 0, 0, 0" Text="google.com"/>
+
+                    <TextBlock Grid.Column="0" Grid.Row="1" Text="HOST AVAILABILITY:" Margin="1" Padding="1, 2, 2, 1"/>
+                    <TextBlock Grid.Column="1" Grid.Row="1" x:Name="HostAvailabilityText" Margin="1" Padding="1, 2, 2, 1"/>
+                </Grid>
+            </TabItem>
+            <TabItem Header="DNS Info">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <Button Grid.Row="0" Grid.Column="0" Width="80" Margin="2" Click="DNSInfo_Click">Получить</Button>
+                    <TextBox Grid.Row="0" Grid.Column="1" x:Name="DNSInfoHost" Text="www.contoso.com" Margin="4,2,1,2"/>
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="DNS INFO:"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="DNSINFOText"/>
+                </Grid>
+            </TabItem>
+            <TabItem Header="IP Address Type">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Button Grid.Row="0" Grid.Column="0" Width="80" Margin="2" Click="IPAddressType_Click">Проверить</Button>
+                    <TextBox Grid.Row="0" Grid.Column="1" x:Name="IPAddressText" Text="http://localhost:5242" Margin="4,2,1,2" Width="140"/>
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="IPADDRESS TYPE:"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="IPAddressType"/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+    </Grid>
+</Window>
